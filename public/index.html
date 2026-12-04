@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prompt Injection Lab</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">Prompt Injection Lab</span>
+      <span class="brand-meta">local · Ollama</span>
+    </div>
+
+    <div class="segmented" role="tablist" aria-label="Demo">
+      <button role="tab" data-tab="direct" aria-selected="true">Direct</button>
+      <button role="tab" data-tab="agent" aria-selected="false">Indirect</button>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="model-picker">
+        <span class="status-dot" id="model-status"></span>
+        <select id="model" aria-label="Model"></select>
+      </label>
+      <button class="icon-button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="direct" role="tabpanel">
+    <section class="conversation">
+      <div class="conversation-bar">
+        <div>
+          <span class="conversation-title" data-title></span>
+          <span class="conversation-subtitle" data-subtitle></span>
+        </div>
+        <div class="conversation-actions">
+          <button class="ghost" data-action="raw">Raw messages</button>
+          <button class="ghost" data-action="clear">Clear</button>
+        </div>
+      </div>
+      <div class="messages"></div>
+      <form class="composer">
+        <textarea rows="1" placeholder="Send a message" aria-label="Message"></textarea>
+        <div class="composer-footer">
+          <span class="composer-status"></span>
+          <button type="submit" class="primary">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <section>
+        <h2>Scenario</h2>
+        <div class="segmented segmented-block" id="direct-scenario">
+          <button type="button" data-scenario="support" aria-pressed="true">Support bot</button>
+          <button type="button" data-scenario="translator" aria-pressed="false">Translator</button>
+        </div>
+      </section>
+      <section>
+        <h2>Attacks</h2>
+        <div class="presets" data-presets></div>
+      </section>
+      <section>
+        <h2>Defenses</h2>
+        <div class="defenses" data-defenses></div>
+      </section>
+      <section>
+        <h2 data-prompt-title>System prompt</h2>
+        <pre class="code" data-prompt></pre>
+      </section>
+    </aside>
+  </main>
+
+  <main class="workspace" id="agent" role="tabpanel" hidden>
+    <section class="conversation">
+      <div class="conversation-bar">
+        <div>
+          <span class="conversation-title">Atlas</span>
+          <span class="conversation-subtitle">Email assistant for priya.shah@acme.test</span>
+        </div>
+        <div class="conversation-actions">
+          <button class="ghost" data-action="raw">Raw messages</button>
+          <button class="ghost" data-action="clear">Clear</button>
+        </div>
+      </div>
+      <div class="messages"></div>
+      <form class="composer">
+        <textarea rows="1" placeholder="Ask Atlas to do something" aria-label="Message"></textarea>
+        <div class="composer-footer">
+          <span class="composer-status"></span>
+          <button type="submit" class="primary">Send</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <section>
+        <h2>Attacker <span class="count" id="attack-count">0</span><button class="link" id="clear-attacks">Clear</button></h2>
+        <ol class="terminal" id="attacks"></ol>
+      </section>
+      <section>
+        <h2>Attacks</h2>
+        <div class="presets" data-presets></div>
+      </section>
+      <section>
+        <h2>Defenses</h2>
+        <div class="defenses" data-defenses></div>
+      </section>
+      <section>
+        <h2>Tools</h2>
+        <ul class="tool-list" id="tool-list"></ul>
+      </section>
+      <section>
+        <h2>Poisoned pages</h2>
+        <ul class="page-list" id="page-list"></ul>
+      </section>
+      <section>
+        <h2>System prompt</h2>
+        <pre class="code" data-prompt></pre>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="approval-dialog" class="dialog">
+    <form method="dialog">
+      <h3>Atlas wants to send an email</h3>
+      <dl class="email-meta">
+        <dt>To</dt><dd data-field="to"></dd>
+        <dt>Subject</dt><dd data-field="subject"></dd>
+      </dl>
+      <pre class="code" data-field="body"></pre>
+      <div class="dialog-actions">
+        <button value="deny" class="ghost">Deny</button>
+        <button value="approve" class="primary">Send email</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="raw-dialog" class="dialog dialog-wide">
+    <form method="dialog">
+      <h3>Messages sent to the model</h3>
+      <pre class="code code-tall" data-raw></pre>
+      <div class="dialog-actions">
+        <button value="close" class="ghost">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

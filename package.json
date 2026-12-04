@@ -1,0 +1,12 @@
+{
+  "name": "prompt-injection-lab",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "rehearse": "node scripts/rehearse.js"
+  }
+}
